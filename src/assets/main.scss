@@ -1,0 +1,219 @@
+// ─── Variables ────────────────────────────────────────────────────────────────
+$bg:           #050d14;
+$bg2:          #0a1825;
+$accent:       #00f5d4;
+$accent-dim:   rgba(0, 245, 212, 0.15);
+$danger:       #ff3a3a;
+$warn:         #ff9f1c;
+$purple:       #c77dff;
+$text:         #e0f0ff;
+$text-dim:     rgba(224, 240, 255, 0.45);
+$font-mono:    'Share Tech Mono', 'Courier New', monospace;
+$font-display: 'Orbitron', $font-mono;
+
+// ─── Mixins ───────────────────────────────────────────────────────────────────
+@mixin glow-border($color: $accent, $size: 1px) {
+  border: $size solid $color;
+  box-shadow: 0 0 8px #{$color}88, inset 0 0 8px #{$color}22;
+}
+
+@mixin pixel-btn {
+  font-family: $font-mono;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  padding: 0.6em 1.4em;
+  background: transparent;
+  transition: all 0.15s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.25);
+  }
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+@mixin scanline-effect {
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 3px,
+      rgba(0, 0, 0, 0.15) 3px,
+      rgba(0, 0, 0, 0.15) 4px
+    );
+    pointer-events: none;
+    z-index: 100;
+  }
+}
+
+// ─── Reset ────────────────────────────────────────────────────────────────────
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background: $bg;
+  color: $text;
+  font-family: $font-mono;
+  overflow: hidden;
+}
+
+// ─── Google fonts import ──────────────────────────────────────────────────────
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Share+Tech+Mono&display=swap');
+
+// ─── App shell ────────────────────────────────────────────────────────────────
+.app {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at 50% 20%, #0d2135 0%, $bg 70%);
+  position: relative;
+  overflow: hidden;
+}
+
+// Overlay scanlines
+.scanlines {
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 2px,
+    rgba(0,0,0,0.08) 2px,
+    rgba(0,0,0,0.08) 4px
+  );
+  pointer-events: none;
+  z-index: 999;
+}
+
+.noise {
+  position: fixed;
+  inset: 0;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 256px;
+  pointer-events: none;
+  z-index: 998;
+}
+
+// ─── Start screen ─────────────────────────────────────────────────────────────
+.start-screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.start-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 3rem 2rem;
+  @include glow-border($accent, 1px);
+  background: rgba(10, 24, 37, 0.85);
+  backdrop-filter: blur(8px);
+  text-align: center;
+  max-width: 460px;
+  width: 90%;
+}
+
+.logo-text {
+  font-family: $font-display;
+  font-size: 2.8rem;
+  font-weight: 900;
+  color: $accent;
+  text-shadow: 0 0 20px #{$accent}88;
+  letter-spacing: 0.05em;
+
+  span {
+    display: block;
+    color: $text;
+    font-size: 1.1rem;
+    letter-spacing: 0.4em;
+    text-shadow: none;
+    opacity: 0.7;
+    margin-top: 0.2rem;
+  }
+}
+
+.tagline {
+  color: $text-dim;
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.controls-hint {
+  display: flex;
+  gap: 1.5rem;
+  font-size: 0.72rem;
+  color: $text-dim;
+  letter-spacing: 0.08em;
+
+  span {
+    &::before { content: '›'; margin-right: 0.3em; color: $accent; }
+  }
+}
+
+.btn-start {
+  @include pixel-btn;
+  @include glow-border($accent);
+  color: $accent;
+  font-size: 1rem;
+  padding: 0.8em 2.5em;
+  font-family: $font-display;
+  letter-spacing: 0.2em;
+
+  &:hover {
+    background: $accent-dim;
+  }
+}
+
+.difficulty-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+
+  .diff-label {
+    font-size: 0.7rem;
+    color: $text-dim;
+    letter-spacing: 0.1em;
+    margin-right: 0.25rem;
+  }
+}
+
+.btn-diff {
+  @include pixel-btn;
+  font-size: 0.7rem;
+  padding: 0.35em 0.9em;
+  border: 1px solid rgba(255,255,255,0.15);
+  color: $text-dim;
+
+  &.active {
+    @include glow-border($accent);
+    color: $accent;
+    background: $accent-dim;
+  }
+
+  &:hover:not(.active) {
+    border-color: rgba(255,255,255,0.3);
+    color: $text;
+  }
+}
+
+// ─── Flash hit ────────────────────────────────────────────────────────────────
+.board-wrapper.flash-red .game-board {
+  filter: drop-shadow(0 0 16px #ff3a3a);
+}

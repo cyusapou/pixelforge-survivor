@@ -1,0 +1,27 @@
+@use 'main' as *;
+
+.board-wrapper {
+  position: relative;
+  width: 600px;
+  max-width: 95vw;
+  transition: filter 0.05s ease;
+
+  @include glow-border($accent, 1px);
+  border-top: none;
+}
+
+.game-board {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: $bg2;
+  cursor: crosshair;
+}
+
+.tap-zones {
+  display: none;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .tap-zones { display: block; }
+}

@@ -1,0 +1,92 @@
+@use 'main' as *;
+
+.hud {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 600px;
+  max-width: 95vw;
+  padding: 0.6rem 1rem;
+  background: rgba(5, 13, 20, 0.85);
+  @include glow-border($accent, 1px);
+  border-bottom: none;
+  margin-bottom: 0;
+
+  .hud-left, .hud-right, .hud-center {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .hud-left { align-items: flex-start; }
+  .hud-right { align-items: flex-end; }
+  .hud-center { align-items: center; flex: 1; padding: 0 1rem; }
+
+  .hud-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    color: $text-dim;
+    text-transform: uppercase;
+
+    &.small { font-size: 0.55rem; }
+  }
+
+  .hud-value {
+    font-family: $font-display;
+    font-size: 1.3rem;
+    color: $accent;
+    text-shadow: 0 0 10px #{$accent}66;
+    letter-spacing: 0.05em;
+
+    &.score-val { font-size: 1.5rem; }
+  }
+}
+
+// Health bar
+.health-bar-wrap {
+  position: relative;
+  width: 160px;
+  height: 14px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 2px;
+  overflow: hidden;
+
+  .health-bar-fill {
+    height: 100%;
+    transition: width 0.2s ease, background 0.3s ease;
+
+    &.green  { background: linear-gradient(90deg, #00c2a8, #00f5d4); }
+    &.yellow { background: linear-gradient(90deg, #cc7a00, #ff9f1c); }
+    &.red    {
+      background: linear-gradient(90deg, #aa0000, #ff3a3a);
+      animation: pulse-red 0.5s infinite alternate;
+    }
+  }
+
+  .health-text {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.65rem;
+    color: rgba(255,255,255,0.8);
+    letter-spacing: 0.05em;
+  }
+}
+
+@keyframes pulse-red {
+  from { opacity: 0.8; }
+  to   { opacity: 1; filter: brightness(1.3); }
+}
+
+// Difficulty badge
+.diff-badge {
+  padding: 0.1em 0.4em;
+  border-radius: 2px;
+
+  &.easy   { color: #00f5d4; border: 1px solid #00f5d488; }
+  &.normal { color: #ff9f1c; border: 1px solid #ff9f1c88; }
+  &.hard   { color: #ff3a3a; border: 1px solid #ff3a3a88; }
+}
